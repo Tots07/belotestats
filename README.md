@@ -54,5 +54,5 @@ En bas de l'accueil, le libellé « Version … » indique la version chargée. 
 
 - **Sans session** : les données restent dans le navigateur de chaque appareil.
 - **Avec une session** : elles sont dans la base Firebase, partagées entre tous ceux qui ont le code.
-- **Exporter / Importer** (en haut de l'accueil) : sauvegarde et restauration par fichier.
+- **Exporter / Importer** : sauvegarde et restauration par fichier.
 - **PDF** : la bibliothèque est chargée depuis internet. Ouvrez l'application une première fois en ligne pour qu'elle soit mise en cache.
