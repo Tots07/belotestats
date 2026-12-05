@@ -1,0 +1,8 @@
+{
+  "appId": "com.belotestats.app",
+  "appName": "Belote Stats",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
