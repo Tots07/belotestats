@@ -70,5 +70,5 @@ Remplacez `www/index.html` dans le dépôt (même nom de fichier), puis validez.
 - L'APK construit est en mode **debug** : signé automatiquement avec une clé de test, parfait pour la distribution à des testeurs, mais pas publiable sur le Play Store. Pour le Play Store, il faudrait un keystore de production (stocké en secret GitHub) et la commande `./gradlew assembleRelease` ou `bundleRelease`.
 - Ce pipeline n'a pas été exécuté avant de vous le remettre. Si une étape échoue, ouvrez le détail de l'étape en rouge dans l'onglet Actions et envoyez-moi le message d'erreur.
 
-## Tester en local (facultatif)
+## Tester en local
 Avec Node 20, Java 17 et Android Studio : `npm install`, `npx cap add android`, `npx cap sync android`, puis `npx cap open android`.
