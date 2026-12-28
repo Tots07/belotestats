@@ -39,7 +39,7 @@ label{font-weight:600;font-size:.95rem}
 .prow:last-child{border:0}
 .plus{width:42px;height:42px;line-height:1;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);font-size:1.5rem;font-weight:700;cursor:pointer}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.kv:last-child{border:0}.kv.t3{display:grid;grid-template-columns:3fr 1fr 1fr;gap:6px;align-items:end}.kv.t3>span:nth-child(n+2){text-align:center}.kv.t3 .bl{display:block}.kv.t3 .sl{font-size:0}.kv b{text-align:right}
+.kv:last-child{border:0}.kv.t3{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,23fr) minmax(0,23fr);gap:4px;align-items:end}.kv.t3>span:nth-child(n+2){text-align:center}.kv b{text-align:right}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
 .seg button{min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-weight:600;cursor:pointer}
 .seg button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
@@ -95,7 +95,7 @@ function st(L){
 function sblock(x,tot,bil){
   var ln=function(t){return'<div class="kv"><span>'+t+'</span></div>'};
   var avg=x.avg?Math.round(x.avg)+" pts moy.":"– pts moy.";
-  var h=ln(pcs(x.n,tot)+" prises ("+pcs(x.s,x.n)+" "+x.s+"/"+x.n+") - "+avg)+ln(pcs(x.cap,x.n)+" capots ("+x.cap+") - "+pcs(x.chu,x.n)+" 160 ("+x.chu+") - "+pcs(x.lit,x.n)+" litiges ("+x.lit+")");
+  var h=ln(pcs(x.n,tot)+" prises ("+pcs(x.s,x.n)+" "+x.s+"/"+x.n+") - "+avg)+ln(pcs(x.cap,x.n)+" capots ("+x.cap+") - "+pcs(x.chu,x.n)+" 160 ("+x.chu+") - "+pcs(x.lit,x.n)+" lit. ("+x.lit+")");
   if(bil)h+=ln("Bilan des points : "+x.pm+" - "+x.po+" ("+sg(x.pm-x.po)+")");
   return h;
 }
@@ -113,7 +113,7 @@ function home(){
     return'<div style="display:flex;gap:8px;align-items:center"><button class="item" style="flex:1" data-a="open" data-v="'+m.id+'"><span><b>'+esc(m.name)+'</b><br><span class="small">'+esc(pn(m.teams[0][0]))+" & "+esc(pn(m.teams[0][1]))+" vs "+esc(pn(m.teams[1][0]))+" & "+esc(pn(m.teams[1][1]))+'</span></span><span class="num">'+w[0]+" – "+w[1]+'</span></button><button class="btn alt sm" style="width:52px;margin:0" data-a="delm" data-v="'+m.id+'" aria-label="Supprimer le match">✕</button></div>'
   };
   var all=S.matches.slice().reverse(),cur=all.filter(function(m){return!m.closed}),dn=all.filter(function(m){return m.closed});
-  return'<div style="display:flex;align-items:center;margin:20px 0 8px;gap:8px"><h1 style="font-size:1.55rem;white-space:nowrap">BeloteStats</h1>'+sessionBar(0)+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px">'+ic("go","newm","Nouveau match",'<path d="M12 5v14M5 12h14"/>',1)+ic("go","players","Joueurs",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>')+ic("bex","","Exporter",'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/>')+ic("bim","","Importer",'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 14v5h14v-5"/>')+'</div>'+sessionBar(1)+(cur.length?"<h3>Parties en cours</h3>"+cur.map(item).join(""):"")+(dn.length?"<h3>Parties terminées</h3>"+dn.map(item).join(""):"")+(all.length?"":'<p class="small">Aucun match pour le moment : touchez + pour en créer un.</p>')+'<p class="small" style="margin-top:28px;text-align:center">Version 26.10-j · '+(CLOUD?"mode synchronisé (sessions)":"mode local")+"</p>";
+  return'<div style="display:flex;align-items:center;margin:20px 0 8px;gap:8px"><h1 style="font-size:1.55rem;white-space:nowrap">BeloteStats</h1>'+sessionBar(0)+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px">'+ic("go","newm","Nouveau match",'<path d="M12 5v14M5 12h14"/>',1)+ic("go","players","Joueurs",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>')+ic("bex","","Exporter",'<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5h14v-5"/>')+ic("bim","","Importer",'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 14v5h14v-5"/>')+'</div>'+sessionBar(1)+(cur.length?"<h3>Parties en cours</h3>"+cur.map(item).join(""):"")+(dn.length?"<h3>Parties terminées</h3>"+dn.map(item).join(""):"")+(all.length?"":'<p class="small">Aucun match pour le moment : touchez + pour en créer un.</p>')+'<p class="small" style="margin-top:28px;text-align:center">Version 26.10-k · '+(CLOUD?"mode synchronisé (sessions)":"mode local")+"</p>";
 }
 function players(){
   var l=S.players.map(function(p){return'<div style="display:flex;gap:8px;align-items:center"><button class="item" style="flex:1" data-a="pd" data-v="'+p.id+'"><b>'+esc(p.name)+'</b><span class="small">Statistiques ›</span></button><button class="btn alt sm" style="width:52px;margin:0" data-a="delp" data-v="'+p.id+'" aria-label="Supprimer le joueur">✕</button></div>'}).join("")||'<p class="small">Aucun joueur. Ajoutez le premier ci-dessus.</p>';
@@ -195,7 +195,7 @@ function overview(m){
   h+="<h3>Par équipe</h3>";
   [0,1].forEach(function(i){var avg=lost[i].length?Math.round(lost[i].reduce(function(a,b){return a+b},0)/lost[i].length):"–";h+='<div class="card"><b class="'+(i?"cB":"cA")+'">'+nm(i)+"</b>"+sblock(st(all.filter(function(t){return t.t==i})),tot)+ln("Moyenne de points en partie perdue : "+avg)+"</div>"});
   var lt=[800,850,900,950,1000];
-  var hc=function(i){return'<span class="'+(i?"cB":"cA")+'" style="font-weight:700"><span class="bl">'+esc(pn(m.teams[i][0]))+'<span class="sl"> / </span></span><span class="bl">'+esc(pn(m.teams[i][1]))+"</span></span>"};
+  var hc=function(i){return'<span class="'+(i?"cB":"cA")+'" style="font-weight:700">'+nm(i)+"</span>"};
   h+='<div class="card"><div class="kv t3"><span>Perdues</span>'+hc(0)+hc(1)+"</div>"+lt.map(function(n){return'<div class="kv t3"><span>Avec plus de '+n+" pts</span><span>"+lost[0].filter(function(v){return v>=n}).length+"</span><span>"+lost[1].filter(function(v){return v>=n}).length+"</span></div>"}).join("")+"</div>";
   h+="<h3>Stats amusantes</h3>";
   if(!done.length)return h+'<div class="card small">Terminez une partie pour afficher ces stats.</div>';
