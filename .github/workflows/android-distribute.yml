@@ -26,6 +26,11 @@ jobs:
       - name: Installer les dépendances
         run: npm install
 
+      - name: Préparer le dossier www à partir de index.html
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
       - name: Générer le projet Android (Capacitor)
         run: npx cap add android
 
