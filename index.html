@@ -194,7 +194,7 @@ function overview(m){
   h+="<h3>Par équipe</h3>";
   [0,1].forEach(function(i){var avg=lost[i].length?Math.round(lost[i].reduce(function(a,b){return a+b},0)/lost[i].length):"–";h+='<div class="card"><b class="'+(i?"cB":"cA")+'">'+nm(i)+"</b>"+sblock(st(all.filter(function(t){return t.t==i})),tot)+ln("Moyenne de points en partie perdue : "+avg)+"</div>"});
   var lt=[800,850,900,950,1000];
-  h+='<div class="card"><div class="kv"><span>Parties perdues</span><b><span class="cA">'+nm(0)+'</span> - <span class="cB">'+nm(1)+'</span></b></div>'+lt.map(function(n){return r("Perdue avec plus de "+n+" points",lost[0].filter(function(s){return s>=n}).length+" - "+lost[1].filter(function(s){return s>n}).length)}).join("")+"</div>";
+  h+='<div class="card"><div class="kv"><span>Parties perdues</span><b><span class="cA">'+nm(0)+'</span> - <span class="cB">'+nm(1)+'</span></b></div>'+lt.map(function(n){return r("Perdue avec plus de "+n+" points",lost[0].filter(function(s){return s>n}).length+" - "+lost[1].filter(function(s){return s>n}).length)}).join("")+"</div>";
   h+="<h3>Stats amusantes</h3>";
   if(!done.length)return h+'<div class="card small">Terminez une partie pour afficher ces stats.</div>';
   var nt=done.map(function(g){return g.takes.length}),sc=[],gaps=done.map(function(g){var s=gScore(g);sc.push(s[0],s[1]);return{s:s,d:Math.abs(s[0]-s[1])}});
@@ -367,6 +367,16 @@ function doRestore(txt){
 /* ---------- enregistrement de fichiers ---------- */
 function saveFile(name,blob){
   var viaAnchor=function(){return new Promise(function(res,rej){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);res(true)}catch(e){rej(e)}})};
+  var nat=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem&&Capacitor.Plugins.Share;
+  if(nat)return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){
+      Capacitor.Plugins.Filesystem.writeFile({path:name,data:String(fr.result).split(",")[1],directory:"CACHE"})
+        .then(function(w){return Capacitor.Plugins.Share.share({title:name,url:w.uri,dialogTitle:"Enregistrer ou partager"})})
+        .then(function(){res(true)},function(e){if(e&&/cancel/i.test(e.message||""))res(false);else rej(e)});
+    };
+    fr.onerror=rej;fr.readAsDataURL(blob);
+  });
   if(!(window.claude&&claude.use))return viaAnchor();
   return claude.use("downloads").then(function(d){
     if(!d)return viaAnchor();
@@ -659,6 +669,6 @@ document.addEventListener("change",function(e){var f=e.target;if(f&&f.id=="ssel"
 render();
 if(CLOUD)bootCloud();
 </script>
-<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
